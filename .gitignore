@@ -4,3 +4,7 @@ assets/
 results_visualization/
 results_visualization_libero/
 *.png
+
+__pycache__/
+checkpoints/
+cotracker.egg-info/
