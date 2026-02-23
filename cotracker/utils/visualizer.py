@@ -68,6 +68,7 @@ class Visualizer:
         fps: int = 10,
         mode: str = "rainbow",  # 'cool', 'optical_flow'
         linewidth: int = 2,
+        circle_radius: int = 0,
         show_first_frame: int = 10,
         tracks_leave_trace: int = 0,  # -1 for infinite
     ):
@@ -83,6 +84,10 @@ class Visualizer:
         self.pad_value = pad_value
         self.linewidth = linewidth
         self.fps = fps
+        if circle_radius > 0:
+            self.circle_radius = circle_radius
+        else:
+            self.circle_radius = linewidth * 2
 
     def visualize(
         self,
@@ -280,7 +285,7 @@ class Visualizer:
                         img = draw_circle(
                             img,
                             coord=coord,
-                            radius=int(self.linewidth * 2),
+                            radius=int(self.circle_radius),
                             color=vector_colors[t, i].astype(int),
                             visible=visibile,
                             color_alpha=color_alpha,

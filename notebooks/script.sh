@@ -1,0 +1,1 @@
+CUDA_VISIBLE_DEVICES=1 python notebooks/visualize_trajectory_libero.py --step_size 4
